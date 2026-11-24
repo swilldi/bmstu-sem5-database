@@ -1,4 +1,8 @@
+-- Задание 8. Столбец car.specs: добавить, заполнить из файла, вставить машину
+
+-- столбец specs
 alter table car add column if not exists specs jsonb;
+-- заполнение specs из data/car_specs.json
 update car c
 set specs = (
     select specs 
@@ -7,7 +11,7 @@ set specs = (
 );
 
 begin;
-select car_id from car where specs is null;
+-- вставка машины с JSON-литералом
 insert into car (model, season_year, car_class, horsepower, weight_kg, team_id, specs) values (
     'asd',
     2000,
