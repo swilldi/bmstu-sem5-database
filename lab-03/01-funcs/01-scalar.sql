@@ -12,3 +12,5 @@ $$;
 begin;
 select fn_avg_speed(20, '1950-05-13');
 rollback;
+
+
