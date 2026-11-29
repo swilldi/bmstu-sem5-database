@@ -20,10 +20,10 @@ with connect() as db:
 with connect() as db:
     result = db.execute(
         """
-        SELECT *
-        FROM fn_driver_season(4702, 2026)
-        WHERE status = 'finished'
-        ORDER BY finish_position
+        select *
+        from fn_driver_season(4702, 2026)
+        where status = 'finished'
+        order by finish_position
         """
     ).fetchall()
 
@@ -35,3 +35,4 @@ with connect() as db:
         print(f"\tФинишная позиция: {finish_position}")
         print(f"\tСтатус: {status}")
         print()
+        

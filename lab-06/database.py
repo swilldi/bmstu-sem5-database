@@ -11,3 +11,5 @@ def connect(autocommit: Bool = False) -> psycopg.Connection:
         autocommit=autocommit,
     )
 
+
+

@@ -16,8 +16,8 @@ kind = input(
 try:
     with connect() as db:
         db.execute(
-            "INSERT INTO penalty (driver_id, race_date, penalty_seconds, kind) "
-            "VALUES (%s, %s, %s, %s)",
+            "insert into penalty (driver_id, race_date, penalty_seconds, kind) "
+            "values (%s, %s, %s, %s)",
             (driver_id, race_date, penalty_seconds, kind)
         )
     print("Штраф добавлен.")
@@ -31,9 +31,9 @@ try:
         with connect() as db:
             with db.cursor().copy(
                 """
-                COPY penalty
+                copy penalty
                     (driver_id, race_date, penalty_seconds, kind)
-                FROM STDIN WITH (FORMAT CSV, HEADER TRUE)
+                from stdin with (format CSV, header TRUE)
                 """
             ) as copy:
                 copy.write(csv_file.read())

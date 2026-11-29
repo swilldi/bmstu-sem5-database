@@ -13,14 +13,14 @@ with connect() as db:
         print(k, v)
     
     tables = db.execute("""
-    SELECT
+    select
         c.relname,
         pg_size_pretty(pg_total_relation_size(c.oid::regclass))
-    FROM pg_class AS c
-    JOIN pg_namespace AS n ON n.oid = c.relnamespace
-    WHERE n.nspname = 'public'
-      AND c.relkind IN ('r', 'p')
-    ORDER BY c.relname
+    from pg_class as c
+    join pg_namespace as n on n.oid = c.relnamespace
+    where n.nspname = 'public'
+      and c.relkind IN ('r', 'p')
+    order by c.relname
 """).fetchall()
 
 for table_name, size in tables:

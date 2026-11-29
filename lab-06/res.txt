@@ -1,22 +1,12 @@
-    table_name    | relkind 
-------------------+---------
- car              | r
- contract         | r
- driver           | r
- race_entry       | r
- race_entry_audit | r
- team             | r
- track            | r
-(7 rows)
-
- oid  
-------
- 2200
- 2200
- 2200
- 2200
- 2200
- 2200
- 2200
-(7 rows)
+ table_catalog | table_schema | table_name  | table_type | self_referencing_column_name | reference_generation | user_defined_type_catalog | user_defined_type_schema | user_defined_type_name | is_insertable_into | is_typed | commit_action 
+---------------+--------------+-------------+------------+------------------------------+----------------------+---------------------------+--------------------------+------------------------+--------------------+----------+---------------
+ study         | public       | track       | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+ study         | public       | team        | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+ study         | public       | contract    | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+ study         | public       | car         | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+ study         | public       | driver      | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+ study         | public       | race_entry  | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+ study         | public       | json_import | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+ study         | public       | team_copy   | BASE TABLE |                              |                      |                           |                          |                        | YES                | NO       | 
+(8 rows)
 
