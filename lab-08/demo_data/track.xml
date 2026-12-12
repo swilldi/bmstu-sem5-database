@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tracks>
+  <track>
+    <name>Демо Северное кольцо</name>
+    <country>Россия</country>
+    <length_km>4.25</length_km>
+    <track_type>permanent</track_type>
+    <opened_year>2018</opened_year>
+  </track>
+  <track>
+    <name>Демо Городской маршрут</name>
+    <country>Казахстан</country>
+    <length_km>3.75</length_km>
+    <track_type>street</track_type>
+    <opened_year>2020</opened_year>
+  </track>
+  <track>
+    <name>Демо Степной овал</name>
+    <country>Беларусь</country>
+    <length_km>2.5</length_km>
+    <track_type>oval</track_type>
+    <opened_year>2022</opened_year>
+  </track>
+</tracks>

@@ -2,3 +2,6 @@ data-creators/.cache/
 docs/
 *.bkp
 .DS_Store
+
+nifi/*
+!nifi/drivers/

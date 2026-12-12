@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Демо Северное кольцо",
+    "country": "Россия",
+    "length_km": 4.25,
+    "track_type": "permanent",
+    "opened_year": 2018
+  },
+  {
+    "name": "Демо Городской маршрут",
+    "country": "Казахстан",
+    "length_km": 3.75,
+    "track_type": "street",
+    "opened_year": 2020
+  },
+  {
+    "name": "Демо Степной овал",
+    "country": "Беларусь",
+    "length_km": 2.5,
+    "track_type": "oval",
+    "opened_year": 2022
+  }
+]
