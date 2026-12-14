@@ -1,0 +1,2 @@
+-- create temp talble if not exists lab09_source (like public.race_entry);
+-- copy lab09_source from '/workspace/data/race_entry.csv' with (format csv, header true);
