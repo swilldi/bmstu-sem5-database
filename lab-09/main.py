@@ -10,7 +10,7 @@ DSN = "postgresql://postgres:postgres@localhost:5433/study"
 REDIS_PORT = 6379
 TTL = 300
 DURATION = 60
-MODES = ("static", "insert", "delete", "update")
+MODES = ("static", )
 
 SQL = """
     SELECT status, COUNT(*) as entries, SUM(laps_completed) as laps
@@ -42,7 +42,6 @@ def prepare(pg: psycopg.Connection):
             id SERIAL PRIMARY KEY,
             status text NOT NULL,
             laps_completed integer NOT NULL
-
         )
     """)
 
@@ -103,6 +102,13 @@ def change(pg: psycopg.Connection, r: redis.Redis, mode: str):
 
 def run(pg: psycopg.Connection, r: redis.Redis, mode: str, writer):
     prepare(pg)
+    pg.execute("""
+        INSERT INTO pg_temp.lab09_entry (status, laps_completed)
+        SELECT status, laps_completed
+        FROM pg_temp.lab09_entry
+        CROSS JOIN generate_series(1, 9)
+    """)
+
     read_pg(pg)
     r.delete(KEY)
     direct, cached = [], []
@@ -115,6 +121,8 @@ def run(pg: psycopg.Connection, r: redis.Redis, mode: str, writer):
         changed = mode != "static" and sec > 0 and sec % 10 == 0
         if changed:
             change(pg, r, mode)
+
+        read_pg(pg)  
 
         elapsed = time.perf_counter() - start
         if (sec // 10) % 2 == 0:
